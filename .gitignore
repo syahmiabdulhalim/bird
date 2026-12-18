@@ -1,0 +1,10 @@
+node_modules/
+unslop/
+tours-data.json
+tours-output.txt
+scrape-tours.mjs
+package-lock.json
+.hallmark/
+skills-lock.json
+.agents/
+.claude/

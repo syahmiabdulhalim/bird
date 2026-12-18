@@ -1,0 +1,339 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Gambia Bird Tours — Page Data",
+  "type": "object",
+  "properties": {
+    "guide": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "location": { "type": "string" },
+        "phone": { "type": "string" },
+        "whatsapp": { "type": "string" },
+        "replyTime": { "type": "string" }
+      },
+      "required": ["name", "location", "phone", "whatsapp"]
+    },
+    "hero": {
+      "type": "object",
+      "properties": {
+        "heading": { "type": "string" },
+        "lead": { "type": "string" },
+        "video": { "type": "string", "format": "uri", "description": "Optional. If set, plays as muted looping background; image used as fallback." },
+        "image": {
+          "type": "object",
+          "properties": {
+            "src": { "type": "string", "format": "uri" },
+            "alt": { "type": "string" }
+          },
+          "required": ["src", "alt"]
+        }
+      },
+      "required": ["heading", "lead", "image"]
+    },
+    "statement": { "type": "string" },
+    "guideColumns": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "properties": {
+          "num": { "type": "string" },
+          "heading": { "type": "string" },
+          "body": { "type": "string" }
+        },
+        "required": ["num", "heading", "body"]
+      }
+    },
+    "featuredTour": {
+      "type": "object",
+      "properties": {
+        "tourId": { "type": "string" },
+        "video": { "type": "string", "format": "uri", "description": "Optional. If set, shows as playable video instead of image." },
+        "image": {
+          "type": "object",
+          "properties": {
+            "src": { "type": "string", "format": "uri" },
+            "alt": { "type": "string" }
+          },
+          "required": ["src", "alt"]
+        }
+      },
+      "required": ["tourId", "image"]
+    },
+    "tours": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "num": { "type": "string" },
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "nights": { "type": "integer" },
+          "days": { "type": "integer" },
+          "featured": { "type": "boolean" },
+          "lead": { "type": "string" },
+          "itinerary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "day": { "type": "integer" },
+                "title": { "type": "string" },
+                "description": { "type": "string" }
+              },
+              "required": ["day", "title", "description"]
+            }
+          },
+          "whatsappMessage": { "type": "string" }
+        },
+        "required": ["id", "num", "name", "description", "nights", "days", "featured", "itinerary"]
+      }
+    },
+    "species": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "num": { "type": "string" },
+          "commonName": { "type": "string" },
+          "scientificName": { "type": "string" },
+          "season": { "type": "string" }
+        },
+        "required": ["num", "commonName", "scientificName", "season"]
+      }
+    }
+  },
+  "required": ["guide", "hero", "statement", "guideColumns", "featuredTour", "tours", "species"],
+
+  "examples": [
+    {
+      "guide": {
+        "name": "Ebrima",
+        "location": "Kotu, The Gambia",
+        "phone": "+220 000 0000",
+        "whatsapp": "2200000000",
+        "replyTime": "Enquiries answered within 24 hours.",
+        "bio": "Born and raised in The Gambia, I have spent my entire life learning the birds and habitats of West Africa. I offer tailor-made bird, photography and wildlife tours throughout The Gambia and Senegal — visiting sites that no other guide knows, with itineraries built entirely around your targets.",
+        "stats": [
+          { "value": "500+", "label": "Species recorded" },
+          { "value": "12", "label": "Target specialities" },
+          { "value": "2", "label": "Countries covered" }
+        ],
+        "video": "guide.mp4",
+        "image": {
+          "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Swallow-tailed_bee-eater_%28Merops_hirundineus_chrysolaimus%29.jpg/640px-Swallow-tailed_bee-eater_%28Merops_hirundineus_chrysolaimus%29.jpg",
+          "alt": "Ebrima — Gambia Bird Tours guide"
+        }
+      },
+      "hero": {
+        "heading": "RARE BIRDS.\nTRUSTED GUIDE.",
+        "lead": "Local expert guiding birders through The Gambia and Senegal",
+        "image": {
+          "src": "https://example.com/hero-bird.jpg",
+          "alt": "Swallow-tailed bee-eater perched on a bare twig"
+        },
+        "video": "hero.mp4"
+      },
+      "statement": "Private sites no other guide knows — Pel's Fishing Owl, African Finfoot, Scissor-tailed Kite",
+      "guideColumns": [
+        {
+          "num": "01",
+          "heading": "Private sites",
+          "body": "Newly discovered reliable sites for Pel's Fishing Owl and African Finfoot. No other guide knows these locations — no disturbance from other groups."
+        },
+        {
+          "num": "02",
+          "heading": "Current intelligence",
+          "body": "Extensive contacts across both countries track Egyptian Plover and Scissor-tailed Kite as they move seasonally. Locations are always up to date."
+        },
+        {
+          "num": "03",
+          "heading": "Tailor-made",
+          "body": "Every itinerary is built around your targets, the species you want to see and the habitats you want to experience. Female guide option available on all tours."
+        }
+      ],
+      "featuredTour": {
+        "tourId": "complete-gambia",
+        "video": "featured.mp4",
+        "image": {
+          "src": "https://example.com/featured-heron.jpg",
+          "alt": "Green heron reflected in still wetland water"
+        }
+      },
+      "tours": [
+        {
+          "id": "coastal-tour",
+          "num": "01",
+          "name": "Coastal Tour of Gambia",
+          "description": "Kotu creek, Bonto, Farasuto, Marakissa river camp and Kartong Bird Observatory.",
+          "nights": 3,
+          "days": 4,
+          "featured": false,
+          "lead": "A variety of birding sites within close reach of Kotu, taking in all the coastal species. Can be undertaken as day trips from your hotel or staying over at destinations.",
+          "itinerary": [
+            { "day": 1, "title": "Kotu Creek", "description": "Introduction to Kotu creek bird life." },
+            { "day": 2, "title": "Bonto and Farasuto", "description": "Woodland birding." },
+            { "day": 3, "title": "Marakissa River Camp", "description": "Surrounding habitats and camp wetland." },
+            { "day": 4, "title": "Kartong and coast", "description": "Kartong Bird Observatory, Brufut and Tanji." }
+          ],
+          "whatsappMessage": "Hello Ebrima, I am interested in the Coastal Tour."
+        },
+        {
+          "id": "west-gambia",
+          "num": "02",
+          "name": "West Gambia Tour",
+          "description": "Coastal circuit plus two nights inland — Tendaba mangrove swamps and Morgan Kunda open bush.",
+          "nights": 4,
+          "days": 5,
+          "featured": false,
+          "lead": "All the popular coastal birding destinations, with two nights inland exploring the mangrove swamps of Tendaba and the open bush at Morgan Kunda.",
+          "itinerary": [
+            { "day": 1, "title": "Kotu, Kartong, Tanji, Brufut", "description": "Coast to Kartong Bird Observatory." },
+            { "day": 2, "title": "Bonto and Farasuto", "description": "Woodland birding." },
+            { "day": 3, "title": "Tendaba", "description": "Boat trip through mangrove swamps." },
+            { "day": 4, "title": "Morgan Kunda", "description": "Open bush for inland specialities." },
+            { "day": 5, "title": "Morgan Kunda surrounds to Kotu", "description": "Roadside birding back to coast." }
+          ],
+          "whatsappMessage": "Hello Ebrima, I am interested in the West Gambia Tour."
+        },
+        {
+          "id": "complete-gambia",
+          "num": "03",
+          "name": "Complete Tour of Gambia",
+          "description": "Georgetown and its surrounding birding sites added to the full Gambian coastal circuit.",
+          "nights": 6,
+          "days": 7,
+          "featured": true,
+          "lead": "A trip east to Georgetown and its surrounding birding sites completes the full Gambian birding experience — finfoot creeks, Tendaba mangroves and Morgan Kunda grasslands.",
+          "itinerary": [
+            { "day": 1, "title": "Kotu Creek and Kartong Bird Observatory", "description": "Kotu creek, then south along the coast via Tanji and Brufut." },
+            { "day": 2, "title": "Kartong Bird Observatory, full day", "description": "Gambia's only bird observatory. Full day." },
+            { "day": 3, "title": "Marakissa, Bonto, Farasuto, Tendaba", "description": "Woodland specialities at Bonto, then evening boat trip through the Tendaba mangroves." },
+            { "day": 4, "title": "Tendaba and Georgetown", "description": "Morning at the Tendaba swamps, then east to Georgetown." },
+            { "day": 5, "title": "Georgetown creeks", "description": "Searching the channels for African Finfoot." },
+            { "day": 6, "title": "Morgan Kunda grasslands", "description": "Savile's Bustard at Ebrima's private breeding site." },
+            { "day": 7, "title": "Morgan Kunda to Kotu", "description": "Bush and grassland birding, then return to the coast." }
+          ],
+          "whatsappMessage": "Hello Ebrima, I am interested in the Complete Gambia Tour."
+        },
+        {
+          "id": "gambia-senegal",
+          "num": "04",
+          "name": "Gambia and Central Senegal",
+          "description": "Complete Gambia tied in with five days in eastern and central Senegal — species impossible to see in The Gambia alone.",
+          "nights": 9,
+          "days": 10,
+          "featured": false,
+          "lead": "An exciting tour combining a complete tour of The Gambia with five days birding in eastern and central Senegal, including Wassadu, Niokolo-koba National Park and the spectacular Kaolack scissor-tailed kite roost.",
+          "itinerary": [
+            { "day": 1, "title": "Kotu, Lamin, Marakissa", "description": "Lamin rice fields and coastal sites." },
+            { "day": 2, "title": "Kartong and Farasuto", "description": "Observatory then woodland birding." },
+            { "day": 3, "title": "Bonto, Farasuto, Tendaba", "description": "Roadside sites to Tendaba." },
+            { "day": 4, "title": "Tendaba to Georgetown", "description": "Morning swamps, then east." },
+            { "day": 5, "title": "Georgetown to Wassadu", "description": "African Finfoot search, then north." },
+            { "day": 6, "title": "Wassadu", "description": "Full day local birding." },
+            { "day": 7, "title": "Niokolo-koba National Park", "description": "Full day in the park." },
+            { "day": 8, "title": "Wassadu to Kaolack", "description": "Roadside birding stops." },
+            { "day": 9, "title": "Kaolack and scissor-tailed kite roost", "description": "Spectacular evening roost." },
+            { "day": 10, "title": "Kaolack to Kotu", "description": "Return via Tendaba sites." }
+          ],
+          "whatsappMessage": "Hello Ebrima, I am interested in the Gambia and Senegal Tour."
+        },
+        {
+          "id": "full-gambia-senegal",
+          "num": "05",
+          "name": "Full Gambia and Senegal",
+          "description": "St Louis, Djoudj National Bird Sanctuary, Richard Toll, Niokolo-koba and Georgetown.",
+          "nights": 13,
+          "days": 14,
+          "featured": false,
+          "lead": "Get the full Gambia and Senegal birding experience, with a chance to see all of the target species of this West African hotspot.",
+          "itinerary": [
+            { "day": 1, "title": "Kotu, Lamin, Abuko, Kartong", "description": "Rice fields and observatory." },
+            { "day": 2, "title": "Kartong, full day", "description": "Full day at the observatory." },
+            { "day": 3, "title": "Bonto, Farasuto, Toubakuta", "description": "Into Senegal." },
+            { "day": 4, "title": "Toubakuta to Kaolack", "description": "Evening scissor-tailed kite roost." },
+            { "day": 5, "title": "Kaolack to St Louis", "description": "Roadside stops en route." },
+            { "day": 6, "title": "St Louis wetlands, Djoudj", "description": "Coastal wetland then sanctuary." },
+            { "day": 7, "title": "Djoudj to Richard Toll", "description": "Full day in the sanctuary." },
+            { "day": 8, "title": "Richard Toll", "description": "Full day, overnight again." },
+            { "day": 9, "title": "Richard Toll to Kaolack", "description": "South with birding stops." },
+            { "day": 10, "title": "Kaolack to Wassadu", "description": "East with birding stops." },
+            { "day": 11, "title": "Niokolo-koba National Park", "description": "Full day, evening boat trip." },
+            { "day": 12, "title": "Wassadu to Georgetown", "description": "Local birding then east." },
+            { "day": 13, "title": "Georgetown creeks", "description": "Channels and creek specialities." },
+            { "day": 14, "title": "Tendaba to Kotu", "description": "Mangrove boat trip, return." }
+          ],
+          "whatsappMessage": "Hello Ebrima, I am interested in the Full Gambia and Senegal Tour."
+        }
+      ],
+      "kotu": {
+        "heading": "KOTU CREEK",
+        "lead": "Kotu creek is within walking distance of the hotels on Kotu strip. The creek, marshland and ponds attract birds especially in the dry season — an excellent first introduction to West African birding.",
+        "video": "kotu.mp4",
+        "trips": [
+          {
+            "num": "01",
+            "heading": "Single day at Kotu",
+            "body": "The creek, marshland and ponds act like magnets to birds. Village walks, cultural trips and cooking lessons can be added to end a hot day's birding."
+          },
+          {
+            "num": "02",
+            "heading": "Day trips from Kotu",
+            "body": "Tanji and Kartong for coastal birds. Lamin rice field, Abuko, Brufut, Bonto and Farasuto for woodland birds. Sotokoi and Kampanti for open country species."
+          }
+        ]
+      },
+      "wildlife": {
+        "lead": "There is plenty of other wildlife to see beyond birds — whether it is Guinea baboons crossing open countryside, hippos at Georgetown, wild western chimpanzees in Dindefelo, or leopard and lion in Niokolo-koba National Park.",
+        "video": "wildlife.mp4",
+        "mammals": [
+          "Guinea baboon", "Patas monkey", "Western red colobus", "Green monkey",
+          "Western chimpanzee", "Bushbuck", "Giant eland", "Hippopotamus",
+          "Roan antelope", "Korrigum", "Common warthog", "Scrub hare",
+          "African leopard", "Western African lion", "Caracal", "Serval",
+          "Spotted hyena", "Aardvark", "Giant pangolin", "Pardine genet",
+          "White-tailed mongoose", "Marsh mongoose", "Banded mongoose", "Side-striped jackal",
+          "Red-flanked duiker", "Gambian sun squirrel", "Dwarf epauletted fruit bat", "African white-bellied hedgehog"
+        ]
+      },
+      "logistics": {
+        "video": "logistics.mp4",
+        "items": [
+          {
+            "num": "01",
+            "heading": "Accommodation",
+            "body": "A variety of lodges and camps carefully selected for easiest access to birding locations, great comfort and local hospitality."
+          },
+          {
+            "num": "02",
+            "heading": "Food and drink",
+            "body": "Lodges serve exceptionally tasty local food. Travel days are planned around lunch stops at restaurants with good reputations. Water kept in cool boxes in the vehicle."
+          },
+          {
+            "num": "03",
+            "heading": "Transport",
+            "body": "Travel in comfort in an air-conditioned 7-seater vehicle. For larger groups, a small bus can be arranged to give ample space for all luggage and equipment."
+          }
+        ]
+      },
+      "species": [
+        { "num": "01", "commonName": "Pel's Fishing Owl", "scientificName": "Scotopelia peli", "season": "All year. Best Jan–Mar.", "note": "Newly discovered private site. Local fishermen take us to the secluded mangrove channels — no other groups." },
+        { "num": "02", "commonName": "Scissor-tailed Kite", "scientificName": "Chelictinia riocourii", "season": "Sep–Mar", "note": "Thousands flying in to roost at Kaolack. A true spectacle." },
+        { "num": "03", "commonName": "Egyptian Plover", "scientificName": "Pluvianus aegyptius", "season": "Sep–Jan", "note": "Seasonal mover. Birding contacts keep locations current to give the best chance of a sighting." },
+        { "num": "04", "commonName": "Savile's Bustard", "scientificName": "Lophotis savilei", "season": "All year", "note": "Private breeding site in The Gambia. Very hard to find anywhere else." },
+        { "num": "05", "commonName": "Golden Nightjar", "scientificName": "Caprimulgus eximius", "season": "Dec–Apr", "note": "Roosts by day near Kaolack. Golden plumage mimics desert sand." },
+        { "num": "06", "commonName": "African Finfoot", "scientificName": "Podica senegalensis", "season": "Nov–Jul", "note": "Georgetown channels. Grew up here — near-guaranteed views of this elusive species." },
+        { "num": "07", "commonName": "White-spotted Flufftail", "scientificName": "Sarothrura pulchra", "season": "Nov–Jan", "note": "Often heard, rarely seen. Known spots for males allow close views and photographs." },
+        { "num": "08", "commonName": "White-backed Night-heron", "scientificName": "Gorsachius leuconotus", "season": "Nov–Feb", "note": "Local fishermen connections. Exact roost spots known." },
+        { "num": "09", "commonName": "Quail-plover", "scientificName": "Ortyxelos meiffrenii", "season": "Jan–Apr", "note": "Known site in Senegal for ground views — usually only flushed from grass." },
+        { "num": "10", "commonName": "Saddle-billed Stork", "scientificName": "Ephippiorhynchus senegalensis", "season": "Nov–Apr", "note": "Rare in Gambia. Regular spots in Senegal allow close approach." },
+        { "num": "11", "commonName": "Arabian Bustard", "scientificName": "Ardeotis arabs", "season": "Jan–Apr", "note": "Near-threatened. Among the best sites in West Africa — East African alternatives are politically inaccessible." },
+        { "num": "12", "commonName": "White-throated Francolin", "scientificName": "Pternistis albogularis", "season": "Jan–Apr", "note": "Best chance for European birders is Niokolo-koba National Park, eastern Senegal." }
+      ]
+    }
+  ]
+}

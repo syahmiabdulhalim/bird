@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gambia Bird Tours, Rare Birds, Trusted Guide</title>
+<meta name="description" content="Local birding expert Ebrima leads private tours through The Gambia and Senegal. 12 target specialities, tailor-made itineraries, direct booking.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@200;400&family=Barlow:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+
+<!-- NAV: edge-aligned -->
+<header class="site-nav" role="banner">
+  <div class="container nav-inner">
+    <a href="/" class="nav-wordmark" id="nav-wordmark" aria-label="Gambia Bird Tours, home">GAMBIA BIRD TOURS</a>
+    <nav aria-label="Main">
+      <ul class="nav-links" role="list">
+        <li><a href="#tours">Tours</a></li>
+        <li><a href="#species">Species</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a id="nav-enquire" href="#contact" class="btn-primary">ENQUIRE</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav-mobile" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav id="nav-mobile" class="nav-mobile" aria-label="Mobile navigation" hidden>
+    <ul role="list">
+      <li><a href="#tours">Tours</a></li>
+      <li><a href="#species">Species</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a id="nav-mobile-enquire" href="#contact" class="btn-primary">ENQUIRE</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- HERO: Ledge — full-bleed photo, head at the base -->
+<section class="hero" aria-label="Gambia Bird Tours">
+  <div class="hero-photo" data-slot="hero" aria-hidden="true">
+    <video id="hero-video" data-slot="hero-video"
+      autoplay muted loop playsinline
+      style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%"
+      hidden></video>
+    <img id="hero-img" src="" alt="" style="object-position: 50% 40%" class="hero-img">
+    <div class="hero-scrim" aria-hidden="true"></div>
+  </div>
+  <div class="hero-ledge">
+    <div class="container hero-content">
+      <h1 id="hero-heading"></h1>
+      <p class="lead hero-lead" id="hero-lead"></p>
+      <div class="hero-actions">
+        <a id="hero-cta" href="#contact" class="btn-primary">PLAN YOUR TOUR</a>
+        <a href="#tours" class="btn-secondary">View itineraries</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATEMENT -->
+<section class="section-statement" aria-labelledby="statement-head">
+  <div class="container">
+    <h2 class="statement-text" id="statement-head"></h2>
+  </div>
+</section>
+
+<!-- MEET THE GUIDE -->
+<section class="section-about" aria-labelledby="about-head">
+  <div class="container about-inner">
+    <div class="about-media">
+      <video id="guide-video" autoplay muted loop playsinline style="display:none"></video>
+      <img id="guide-img" src="" alt="">
+    </div>
+    <div class="about-text">
+      <div>
+        <span class="plate-num" aria-hidden="true">The guide</span>
+        <h2 id="about-head"></h2>
+      </div>
+      <p class="about-bio" id="guide-bio"></p>
+      <div id="guide-stats" class="guide-stats"></div>
+    </div>
+  </div>
+</section>
+
+<!-- GUIDE — what he offers -->
+<section class="section-guide" aria-labelledby="guide-head">
+  <div class="container">
+    <h2 id="guide-head">WHY EBRIMA</h2>
+    <div id="guide-cols" class="guide-cols"></div>
+  </div>
+</section>
+
+<!-- KOTU -->
+<section class="section-kotu" aria-labelledby="kotu-head">
+  <div class="container kotu-inner">
+    <div class="kotu-video">
+      <video id="kotu-video" autoplay muted loop playsinline></video>
+    </div>
+    <div class="kotu-text">
+      <div>
+        <span class="plate-num" aria-hidden="true">Starting point</span>
+        <h2 id="kotu-head"></h2>
+      </div>
+      <p class="kotu-lead" id="kotu-lead"></p>
+      <div id="kotu-trips" class="kotu-trips"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED TOUR -->
+<section class="section-featured" aria-labelledby="featured-head">
+  <div class="container">
+    <div class="featured-head-row">
+      <div>
+        <span class="plate-num" aria-hidden="true">Featured tour</span>
+        <h2 id="featured-head"></h2>
+      </div>
+      <div class="featured-meta">
+        <p class="featured-duration" id="featured-duration"></p>
+      </div>
+    </div>
+    <p class="lead featured-lead" id="featured-lead"></p>
+  </div>
+  <div class="featured-photo" data-slot="featured" aria-hidden="true">
+    <video id="featured-video" data-slot="featured-video"
+      autoplay muted loop playsinline
+      style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;display:none"></video>
+    <img id="featured-img" src="" alt="" style="object-position: 50% 60%">
+  </div>
+  <div class="container">
+    <ol id="itinerary" class="itinerary" aria-label="Itinerary"></ol>
+    <div class="featured-cta">
+      <a id="featured-enquire" href="#contact" class="btn-primary">ENQUIRE ABOUT THIS TOUR</a>
+    </div>
+  </div>
+</section>
+
+<!-- TOURS INDEX -->
+<section class="section-tours grained" id="tours" aria-labelledby="tours-head">
+  <div class="container">
+    <h2 id="tours-head">ALL TOURS</h2>
+    <div id="tours-index" class="tours-index" role="list"></div>
+  </div>
+</section>
+
+<!-- SPECIES -->
+<section class="section-species" id="species" aria-labelledby="species-head">
+  <div class="container">
+    <h2 id="species-head">TARGET SPECIES</h2>
+    <table class="species-table" aria-label="Target species and best viewing months">
+      <thead>
+        <tr>
+          <th scope="col">No.</th>
+          <th scope="col">Species</th>
+          <th scope="col">Scientific name</th>
+          <th scope="col">Best season</th>
+          <th scope="col">Note</th>
+        </tr>
+      </thead>
+      <tbody id="species-body"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- WILDLIFE -->
+<section class="section-wildlife" aria-labelledby="wildlife-head">
+  <div class="container">
+    <h2 id="wildlife-head">WILDLIFE</h2>
+    <p class="wildlife-lead" id="wildlife-lead"></p>
+  </div>
+  <div class="wildlife-video">
+    <video id="wildlife-video" autoplay muted loop playsinline></video>
+  </div>
+  <div class="container">
+    <ul id="wildlife-mammals" class="wildlife-mammals"></ul>
+  </div>
+</section>
+
+<!-- LOGISTICS -->
+<section class="section-logistics" aria-labelledby="logistics-head">
+  <div class="container">
+    <h2 id="logistics-head">LOGISTICS</h2>
+    <div class="logistics-video">
+      <video id="logistics-video" autoplay muted loop playsinline></video>
+    </div>
+    <div id="logistics-cols" class="logistics-cols"></div>
+  </div>
+</section>
+
+<!-- CONTACT CLOSE -->
+<section class="section-contact grained" id="contact" aria-labelledby="contact-head">
+  <div class="container contact-inner">
+    <div class="contact-text">
+      <h2 id="contact-head"></h2>
+      <p class="contact-location"><small id="contact-location"></small></p>
+    </div>
+    <div class="contact-action">
+      <a id="contact-cta" href="#" class="btn-primary btn-large">WHATSAPP EBRIMA</a>
+      <p class="contact-number"><small id="contact-phone"></small></p>
+      <p class="contact-reply"><small id="contact-reply"></small></p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer" role="contentinfo">
+  <div class="container footer-inner">
+    <div class="footer-col footer-col--brand">
+      <p class="footer-wordmark">GAMBIA BIRD TOURS</p>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-head"><small>Tours</small></p>
+      <ul id="footer-tours" role="list"></ul>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-head"><small>Site</small></p>
+      <ul role="list">
+        <li><a href="#species"><small>Target species</small></a></li>
+        <li><a href="#contact"><small>Contact</small></a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <p class="footer-col-head"><small>Contact</small></p>
+      <ul role="list">
+        <li><small><a id="footer-phone" href="#">+000 000 0000</a></small></li>
+        <li><small id="footer-location"></small></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-lower">
+    <p><small>Photographs: stand-ins; replace with real photography.</small></p>
+    <p><small id="footer-copyright"></small></p>
+  </div>
+</footer>
+
+<script>
+/* ── nav toggle ── */
+const toggle = document.querySelector('.nav-toggle');
+const mobileNav = document.getElementById('nav-mobile');
+if (toggle && mobileNav) {
+  toggle.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    mobileNav.hidden = open;
+  });
+}
+
+/* ── slot fallback ── */
+document.querySelectorAll('[data-slot] img').forEach(i => {
+  if (i.complete && !i.naturalWidth) i.remove();
+  else i.addEventListener('error', () => i.remove(), { once: true });
+});
+
+/* ── render from schema ── */
+fetch('tours-schema.json')
+  .then(r => r.json())
+  .then(schema => {
+    try { render(schema.examples[0]); }
+    catch(err) { console.error('render() error:', err); }
+  })
+  .catch(err => console.error('Failed to load tours-schema.json', err));
+
+function wa(number, message) {
+  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+}
+
+function render(d) {
+  const g = d.guide;
+
+  /* whatsapp helper with guide data */
+  const waEnquire = msg => wa(g.whatsapp, msg || `Hello ${g.name}, I would like to enquire about a birding tour.`);
+
+  /* nav */
+  document.getElementById('nav-enquire').href = waEnquire();
+  document.getElementById('nav-enquire').target = '_blank';
+  document.getElementById('nav-enquire').rel = 'noopener';
+  document.getElementById('nav-mobile-enquire').href = waEnquire();
+  document.getElementById('nav-mobile-enquire').target = '_blank';
+  document.getElementById('nav-mobile-enquire').rel = 'noopener';
+
+  /* hero */
+  const heroVideo = document.getElementById('hero-video');
+  const heroImg = document.getElementById('hero-img');
+  if (d.hero.video) {
+    heroVideo.src = d.hero.video;
+    heroVideo.hidden = false;
+    heroVideo.load();
+    if (heroImg) heroImg.style.display = 'none';
+  } else if (heroImg) {
+    heroImg.src = d.hero.image.src;
+    heroImg.alt = d.hero.image.alt;
+  }
+  document.getElementById('hero-heading').innerHTML = d.hero.heading.replace('\n', '<br>');
+  document.getElementById('hero-lead').innerHTML = d.hero.lead.replace('Gambia and', 'Gambia&nbsp;and');
+  const heroCta = document.getElementById('hero-cta');
+  heroCta.href = waEnquire(`Hello ${g.name}, I would like to plan a birding tour.`);
+  heroCta.target = '_blank';
+  heroCta.rel = 'noopener';
+
+  /* statement */
+  document.getElementById('statement-head').textContent = d.statement;
+
+  /* meet the guide */
+  document.getElementById('about-head').textContent = g.name.toUpperCase();
+  document.getElementById('guide-bio').textContent = g.bio || '';
+  if (g.video) {
+    const gv = document.getElementById('guide-video');
+    gv.src = g.video; gv.style.display = 'block'; gv.load();
+    const gi2 = document.getElementById('guide-img');
+    if (gi2) gi2.style.display = 'none';
+  } else if (g.image) {
+    const gi = document.getElementById('guide-img');
+    gi.src = g.image.src; gi.alt = g.image.alt;
+  }
+  if (g.stats) {
+    document.getElementById('guide-stats').innerHTML = g.stats.map(s => `
+      <div class="guide-stat">
+        <span class="guide-stat-value">${s.value}</span>
+        <span class="guide-stat-label">${s.label}</span>
+      </div>`).join('');
+  }
+
+  /* guide columns */
+  document.getElementById('guide-cols').innerHTML = d.guideColumns.map(col => `
+    <div class="guide-col">
+      <span class="plate-num" aria-hidden="true">${col.num}</span>
+      <h3>${col.heading}</h3>
+      <p>${col.body}</p>
+    </div>`).join('');
+
+  /* featured tour */
+  const featured = d.tours.find(t => t.id === d.featuredTour.tourId) || d.tours.find(t => t.featured) || d.tours[0];
+  document.getElementById('featured-head').textContent = featured.name.toUpperCase();
+  document.getElementById('featured-duration').textContent = `${featured.nights} nights / ${featured.days} days`;
+  document.getElementById('featured-lead').textContent = featured.lead;
+  const featuredVideo = document.getElementById('featured-video');
+  if (d.featuredTour.video) {
+    featuredVideo.src = d.featuredTour.video;
+    featuredVideo.style.display = 'block';
+    featuredVideo.load();
+    const fi = document.getElementById('featured-img');
+    if (fi) fi.style.display = 'none';
+  }
+  const featuredImg = document.getElementById('featured-img');
+  if (featuredImg) {
+    featuredImg.src = d.featuredTour.image.src;
+    featuredImg.alt = d.featuredTour.image.alt;
+  }
+  document.getElementById('itinerary').innerHTML = featured.itinerary.map(item => `
+    <li class="itinerary-row">
+      <div class="itinerary-day"><span class="plate-num" aria-hidden="true">Day ${item.day}</span></div>
+      <div class="itinerary-content">
+        <h3>${item.title}</h3>
+        <p>${item.description}</p>
+      </div>
+    </li>`).join('');
+  const featuredEnquire = document.getElementById('featured-enquire');
+  featuredEnquire.href = waEnquire(featured.whatsappMessage || `Hello ${g.name}, I am interested in the ${featured.name}.`);
+  featuredEnquire.target = '_blank';
+  featuredEnquire.rel = 'noopener';
+
+  /* tours index */
+  document.getElementById('tours-index').innerHTML = d.tours.map(t => `
+    <article class="tour-row${t.featured ? ' tour-row--featured' : ''}" role="listitem">
+      <div class="tour-num"><span class="plate-num" aria-hidden="true">${t.num}</span></div>
+      <div class="tour-name">
+        <h3>${t.name}</h3>
+        <p>${t.description}</p>
+      </div>
+      <div class="tour-duration">
+        <span class="tour-nights">${t.nights}</span>
+        <small>nights</small>
+      </div>
+      <div class="tour-action">
+        <a href="${waEnquire(t.whatsappMessage || `Hello ${g.name}, I am interested in the ${t.name}.`)}"
+           class="btn-secondary" target="_blank" rel="noopener">ENQUIRE</a>
+      </div>
+    </article>`).join('');
+
+  /* footer tour links */
+  document.getElementById('footer-tours').innerHTML = d.tours.map(t =>
+    `<li><a href="#tours"><small>${t.name}</small></a></li>`).join('');
+
+  /* species */
+  document.getElementById('species-body').innerHTML = d.species.map(s => `
+    <tr>
+      <td class="num">${s.num}</td>
+      <td><strong>${s.commonName}</strong></td>
+      <td><em>${s.scientificName}</em></td>
+      <td>${s.season}</td>
+      <td>${s.note || ''}</td>
+    </tr>`).join('');
+
+  /* kotu */
+  if (d.kotu) {
+    document.getElementById('kotu-head').textContent = d.kotu.heading || 'KOTU CREEK';
+    document.getElementById('kotu-lead').textContent = d.kotu.lead || '';
+    if (d.kotu.video) { const kv = document.getElementById('kotu-video'); kv.src = d.kotu.video; kv.load(); }
+    if (d.kotu.trips) {
+      document.getElementById('kotu-trips').innerHTML = d.kotu.trips.map(t => `
+        <div class="kotu-trip">
+          <span class="plate-num" aria-hidden="true">${t.num}</span>
+          <h3>${t.heading}</h3>
+          <p>${t.body}</p>
+        </div>`).join('');
+    }
+  }
+
+  /* wildlife */
+  if (d.wildlife) {
+    document.getElementById('wildlife-lead').textContent = d.wildlife.lead || '';
+    if (d.wildlife.video) { const wv = document.getElementById('wildlife-video'); wv.src = d.wildlife.video; wv.load(); }
+    if (d.wildlife.mammals) {
+      document.getElementById('wildlife-mammals').innerHTML =
+        d.wildlife.mammals.map(m => `<li>${m}</li>`).join('');
+    }
+  }
+
+  /* logistics */
+  if (d.logistics) {
+    if (d.logistics.video) { const lv = document.getElementById('logistics-video'); lv.src = d.logistics.video; lv.load(); }
+    if (d.logistics.items) {
+      document.getElementById('logistics-cols').innerHTML = d.logistics.items.map(item => `
+        <div class="logistics-col">
+          <span class="plate-num" aria-hidden="true">${item.num}</span>
+          <h3>${item.heading}</h3>
+          <p>${item.body}</p>
+        </div>`).join('');
+    }
+  }
+
+  /* contact */
+  document.getElementById('contact-head').innerHTML = `PLAN YOUR TOUR<br>WITH ${g.name.toUpperCase()}`;
+  document.getElementById('contact-location').textContent = `${g.location}. Tours year-round.`;
+  const contactCta = document.getElementById('contact-cta');
+  contactCta.textContent = `WHATSAPP ${g.name.toUpperCase()}`;
+  contactCta.href = waEnquire(`Hello ${g.name}, I would like to plan a birding tour.`);
+  contactCta.target = '_blank';
+  contactCta.rel = 'noopener';
+  document.getElementById('contact-phone').textContent = g.phone;
+  document.getElementById('contact-reply').textContent = g.replyTime || '';
+
+  /* footer */
+  const footerPhone = document.getElementById('footer-phone');
+  footerPhone.textContent = g.phone;
+  footerPhone.href = wa(g.whatsapp, `Hello ${g.name}`);
+  footerPhone.target = '_blank';
+  footerPhone.rel = 'noopener';
+  document.getElementById('footer-location').textContent = g.location;
+  document.getElementById('footer-copyright').textContent = `\u00A9 ${new Date().getFullYear()} Gambia Bird Tours`;
+}
+</script>
+
+<script>
+(function(){
+  var sections = document.querySelectorAll(
+    ".section-statement, .section-about, .section-guide, .section-kotu, " +
+    ".section-featured, .section-species, .section-wildlife, .section-logistics, .section-contact"
+  );
+  sections.forEach(function(el){ el.classList.add("reveal"); });
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add("is-visible"); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.08 });
+  sections.forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>
